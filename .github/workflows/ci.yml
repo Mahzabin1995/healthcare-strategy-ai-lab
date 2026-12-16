@@ -1,0 +1,26 @@
+name: Research fixture verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dashboard.txt
+      - run: python -m pip install -r requirements-dashboard.txt coverage
+      - run: coverage run --branch --source=strategy_ai -m unittest discover -s tests -v
+      - run: coverage report -m --fail-under=80
+      - run: python -m strategy_ai demo --out data/fixture
+      - run: python -m strategy_ai forecast --csv data/fixture/facility_weeks.csv --kind synthetic_demo --out runs/forecast --quick
+      - run: python -m strategy_ai study --kpis data/fixture/kpis.csv --themes data/fixture/theme_markers.csv --kind synthetic_demo --out runs/mixed
+      - run: python -m compileall -q strategy_ai tests dashboard.py

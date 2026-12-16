@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Healthcare Strategy AI Research Lab: companion implementation"
+message: "Cite the related published paper separately from this subsequently developed reference code. Confirm repository contributors and release/license before public distribution."
+type: software
+authors:
+  - name: "Companion implementation contributors (see actual repository history)"
+preferred-citation:
+  type: article
+  title: "Leveraging artificial intelligence for strategic decision-making in healthcare organizations: a business it perspective"
+  authors:
+    - family-names: Roy
+      given-names: Keya Karabi
+    - family-names: Saeed
+      given-names: Maham
+    - family-names: Rahman
+      given-names: Mahzabin Binte
+    - family-names: Lama
+      given-names: Kami Yangzen
+    - family-names: Azzawi
+      given-names: Mustafa Abdullah
+  journal: "The American Journal of Applied Sciences"
+  year: 2025
+  volume: 7
+  issue: 8
+  start: 74
+  end: 93
+  doi: 10.37547/tajas/Volume07Issue08-07
